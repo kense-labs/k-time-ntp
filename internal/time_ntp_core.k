@@ -1,4 +1,4 @@
-namespace core;
+namespace time_ntp_core;
 import std;
 
 fn calc_offset(t1: i64, t2: i64, t3: i64, t4: i64) -> i64 {

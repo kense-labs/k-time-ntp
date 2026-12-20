@@ -1,6 +1,6 @@
 namespace time_ntp;
 import std;
-import .internal.core;
+import .internal.time_ntp_core;
 
 struct NtpSample {
     leap:    i64 = 0,
@@ -35,12 +35,12 @@ fn query_time(s: NtpSample, out: NtpResult&) -> i64 {
     if s.t4_ms < s.t1_ms || s.t3_ms < s.t2_ms {
         return 2;
     }
-    let delay = core::calc_delay(s.t1_ms, s.t2_ms, s.t3_ms, s.t4_ms);
+    let delay = time_ntp_core::calc_delay(s.t1_ms, s.t2_ms, s.t3_ms, s.t4_ms);
     if delay < 0 {
         return 2;
     }
     out = NtpResult {
-        offset_ms: core::calc_offset(s.t1_ms, s.t2_ms, s.t3_ms, s.t4_ms),
+        offset_ms: time_ntp_core::calc_offset(s.t1_ms, s.t2_ms, s.t3_ms, s.t4_ms),
         delay_ms:  delay,
         stratum:   s.stratum,
     };
