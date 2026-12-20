@@ -15,5 +15,15 @@ fn main() {
     // 03: server ahead behind client (negative offset)
     let s2 = time_ntp::NtpSample { leap: 0, mode: 4, stratum: 1, t1_ms: 2000, t2_ms: 1960, t3_ms: 1960, t4_ms: 2020 };
     assert(time_ntp::query_time(s2, res) == 0 && res.offset_ms == -50 && res.delay_ms == 20);
+
+    // 04: unsync leap, inverted timestamps, and negative delay diagnostics
+    let s_unsync = time_ntp::NtpSample { leap: 3, mode: 4, stratum: 2, t1_ms: 10, t2_ms: 15, t3_ms: 15, t4_ms: 20 };
+    assert(time_ntp::query_time(s_unsync, res) == 1);
+    let s_ord = time_ntp::NtpSample { leap: 0, mode: 4, stratum: 2, t1_ms: 20, t2_ms: 15, t3_ms: 15, t4_ms: 10 };
+    let rc_ord = time_ntp::query_time(s_ord, res);
+    assert(rc_ord == 2 && time_ntp::ntp_diagnostic(rc_ord) == "invalid timestamp ordering");
+    let s_negd = time_ntp::NtpSample { leap: 0, mode: 4, stratum: 2, t1_ms: 100, t2_ms: 100, t3_ms: 150, t4_ms: 120 };
+    assert(time_ntp::query_time(s_negd, res) == 2);
+    assert(time_ntp::ntp_diagnostic(0) == "ok");
     print("E2E OK");
 }
