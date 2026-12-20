@@ -1,6 +1,6 @@
 # k-time-ntp
 
-K0056 · 网络校时客户端 · **v0.1.0** · K `>=0.8.5` · [MIT](LICENSE) · [生态目录](https://github.com/kense-labs/kense/tree/main/ecosystem)
+K0056 · 网络校时客户端 · **v0.1.1** · K `>=0.8.5` · [MIT](LICENSE) · [生态目录](https://github.com/kense-labs/kense/tree/main/ecosystem)
 
 RFC 5905 NTP 四时间戳校时计算器，校验层级(1..15)、服务端模式与闰秒告警，计算时钟偏移与往返时延。
 
@@ -11,7 +11,7 @@ RFC 5905 NTP 四时间戳校时计算器，校验层级(1..15)、服务端模式
 在消费项目运行以下命令安装并锁定兼容版本，随后在源码中 `import time_ntp;`：
 
 ```sh
-k add kense-labs/k-time-ntp --version "^0.1.0"
+k add kense-labs/k-time-ntp --version "^0.1.1"
 k lock
 k audit
 ```
