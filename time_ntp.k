@@ -18,13 +18,13 @@ struct NtpResult {
     stratum:   i64 = 0,
 }
 
-fn ntp_diagnostic(rc: i64) -> const u8[:] {
+inline fn ntp_diagnostic(rc: i64) -> const u8[:] {
     if rc == 0 { return "ok"; }
     if rc == 1 { return "unsynchronized or invalid ntp header"; }
     return "invalid timestamp ordering";
 }
 
-fn query_time(s: NtpSample, out: NtpResult&) -> i64 {
+inline fn query_time(s: NtpSample, out: NtpResult&) -> i64 {
     out = NtpResult { .. };
     if s.leap < 0 || s.leap >= 3 || s.mode != 4 {
         return 1;
